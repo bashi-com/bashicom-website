@@ -14,7 +14,7 @@
      （HTML側で data-join-form が付いたリンク）がすべてフォームへの
      リンクになり、新しいタブで開きます。
      空文字のままなら、従来どおりページ内リンクとして動きます。 */
-  var JOIN_FORM_URL = '';
+  var JOIN_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfv93DnFKDfqQBce8F_tWRE9RMZtyJOglarSwz1KtF5ZK9uHQ/viewform?usp=publish-editor';
 
   var root = document.getElementById('bb-root');
   var progress = document.getElementById('bb-progress');
