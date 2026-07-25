@@ -18,7 +18,7 @@
 
   var root = document.getElementById('bb-root');
   var progress = document.getElementById('bb-progress');
-  var SECTIONS = ['about', 'activities', 'works', 'join', 'partners'];
+  var SECTIONS = ['about', 'activities', 'works', 'join', 'partners', 'faq'];
 
   /* ---- 入会フォームリンク ---- */
   function initJoinLinks() {
