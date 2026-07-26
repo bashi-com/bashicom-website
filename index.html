@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bashi.com — 一橋のITコミュニティ｜一橋コンピュータ研究会</title>
 <meta name="description" content="Bashi.com（バシコム）は一橋大学公認の学生団体「一橋コンピュータ研究会」。技術・プロダクト開発、ITを用いた課題解決、デジタルクリエイションを軸に活動するITコミュニティです。">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1379RKH3V6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-1379RKH3V6');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -224,6 +232,7 @@
             <h3 class="work-title">バシコマ（時間割アプリ）</h3>
             <p class="work-desc work-desc--gap">多くの一橋生に使われている時間割アプリ。当団体のプロジェクトの一つとして生まれました。</p>
             <p class="work-note">※ 現在の開発・運営は当団体とは別の主体によって行われています。</p>
+            <a href="#works" data-work-link="bashikoma" class="work-link">詳しく見る <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <!-- 履修登録支援アプリ -->
@@ -286,6 +295,7 @@
           <div class="work-body">
             <h3 class="work-title">コンテスト企画</h3>
             <p class="work-desc">チーム開発を通じて、リアルな課題を解決する体験を。学内外の他団体と協力しながら準備を進めています。</p>
+            <a href="#works" data-work-link="contest" class="work-link">詳しく見る <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -481,12 +491,32 @@
       <div class="footer-bottom">
         <div class="footer-bottom-inner">
           <span class="footer-copyright">© 2026 Bashi.com — 一橋のITコミュニティ</span>
+          <a href="privacy.html" class="footer-link">プライバシーポリシー</a>
         </div>
       </div>
     </footer>
   </section>
 
 </main>
+<!-- 実績カードの外部リンク確認モーダル（表示内容は app.js から差し込む） -->
+<div id="work-link-modal" class="work-modal" hidden>
+  <div class="work-modal-overlay" data-work-modal-close></div>
+  <div class="work-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="work-modal-title" aria-describedby="work-modal-description">
+    <button type="button" class="work-modal-close" data-work-modal-close aria-label="閉じる">×</button>
+    <p class="work-modal-kicker">EXTERNAL LINK</p>
+    <h2 id="work-modal-title" class="work-modal-title">外部サイトへ移動します</h2>
+    <div id="work-modal-description">
+      <p id="work-modal-label" class="work-modal-label"></p>
+      <p id="work-modal-note" class="work-modal-note"></p>
+      <p id="work-modal-url" class="work-modal-url"></p>
+      <p class="work-modal-hint">リンク先は新しいタブで開きます。</p>
+    </div>
+    <div class="work-modal-actions">
+      <button type="button" id="work-modal-open" class="bb-btn-primary btn btn-primary btn-md">開く</button>
+      <button type="button" class="btn btn-ghost btn-md" data-work-modal-close>キャンセル</button>
+    </div>
+  </div>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

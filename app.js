@@ -1,6 +1,7 @@
 /* Bashi.com ランディングページの挙動
    元の BashiDirB.dc.html の DCLogic を素のDOM操作へ移植。
    - 入会フォームリンクの差し込み（data-join-form）
+   - 実績カードの外部リンク差し込み・確認モーダル（data-work-link）
    - reading progress（スクロール進捗バー）
    - ナビのアクティブ表示
    - reveal-on-scroll（data-rv）+ 下線アニメ（data-uline）
@@ -16,6 +17,22 @@
      空文字のままなら、従来どおりページ内リンクとして動きます。 */
   var JOIN_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfv93DnFKDfqQBce8F_tWRE9RMZtyJOglarSwz1KtF5ZK9uHQ/viewform';
 
+  /* ▼ 実績カードから開く外部リンク。URL を差し替えるだけで反映されます。
+     キーは index.html の data-work-link="..." と対応します。
+     空文字にすると、そのリンクは非表示になります。 */
+  var WORK_LINKS = {
+    bashikoma: {
+      url: 'https://juken.hit-u.ac.jp/environment/bridges/076_01/',
+      label: '一橋大学 受験生サイト',
+      note: 'バシコマ開発者インタビュー記事'
+    },
+    contest: {
+      url: 'https://bri-dge-ai.github.io/ai-business-contest-lp/',
+      label: 'AI ビジネスコンテスト特設サイト',
+      note: 'AI ビジネスコンテストの特設 LP'
+    }
+  };
+
   var root = document.getElementById('bb-root');
   var progress = document.getElementById('bb-progress');
   var SECTIONS = ['about', 'activities', 'works', 'join', 'partners', 'faq'];
@@ -27,6 +44,114 @@
       a.href = JOIN_FORM_URL;
       a.target = '_blank';
       a.rel = 'noopener';
+    });
+  }
+
+  /* ---- 実績カードの外部リンク・確認モーダル ---- */
+  function initWorkLinks() {
+    var modal = document.getElementById('work-link-modal');
+    var modalLabel = document.getElementById('work-modal-label');
+    var modalNote = document.getElementById('work-modal-note');
+    var modalUrl = document.getElementById('work-modal-url');
+    var openButton = document.getElementById('work-modal-open');
+    var activeUrl = '';
+    var activeLabel = '';
+    var returnFocus = null;
+    var bodyOverflow = '';
+    var closeTimer = null;
+
+    if (!modal || !modalLabel || !modalNote || !modalUrl || !openButton) return;
+
+    function closeModal() {
+      if (modal.hidden) return;
+      modal.classList.remove('is-open');
+      document.body.style.overflow = bodyOverflow;
+      document.removeEventListener('keydown', onModalKeydown);
+      activeUrl = '';
+      activeLabel = '';
+      closeTimer = window.setTimeout(function () {
+        modal.hidden = true;
+        closeTimer = null;
+      }, 200);
+      if (returnFocus) returnFocus.focus();
+    }
+
+    function onModalKeydown(event) {
+      var focusable;
+      var first;
+      var last;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      focusable = modal.querySelectorAll('button:not([disabled])');
+      if (!focusable.length) return;
+      first = focusable[0];
+      last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    function openModal(link, config) {
+      if (closeTimer) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      activeUrl = config.url;
+      activeLabel = config.label || '';
+      returnFocus = link;
+      modalLabel.textContent = config.label || '外部サイト';
+      modalNote.textContent = config.note || '';
+      modalNote.hidden = !config.note;
+      modalUrl.textContent = config.url;
+      bodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      modal.hidden = false;
+      window.requestAnimationFrame(function () {
+        modal.classList.add('is-open');
+        openButton.focus();
+      });
+      document.addEventListener('keydown', onModalKeydown);
+    }
+
+    document.querySelectorAll('a[data-work-link]').forEach(function (link) {
+      var key = link.getAttribute('data-work-link');
+      var config = WORK_LINKS[key];
+
+      if (!config || !config.url) {
+        link.hidden = true;
+        return;
+      }
+
+      link.href = config.url;
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        openModal(link, config);
+      });
+    });
+
+    modal.querySelectorAll('[data-work-modal-close]').forEach(function (button) {
+      button.addEventListener('click', closeModal);
+    });
+    openButton.addEventListener('click', function () {
+      var url = activeUrl;
+      if (!url) return;
+      /* 既定の遷移を止めているため GA4 の自動計測に乗らない。手動でイベントを送る。 */
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'work_link_open', { link_url: url, link_label: activeLabel });
+      }
+      window.open(url, '_blank', 'noopener');
+      closeModal();
     });
   }
 
@@ -158,6 +283,7 @@
 
   function init() {
     initJoinLinks();
+    initWorkLinks();
     initReveal();
     initCounters();
     initMenu();
