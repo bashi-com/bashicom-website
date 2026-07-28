@@ -54,6 +54,7 @@ body { margin: 0; }
 
 .bb-soc { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #46515A; background: #fff; border: 1px solid #E2E7EA; text-decoration: none; padding: 11px 18px; border-radius: 9px; transition: transform .25s, border-color .25s, color .25s; }
 .bb-soc:hover { transform: translateY(-3px); border-color: #62C4CB; color: #0E6B74; }
+.bb-soc-icon { width: 14px; height: 14px; flex: none; }
 
 .bb-navlink { position: relative; color: #3D474E; text-decoration: none; font-size: 14px; font-weight: 500; transition: color .25s; }
 .bb-navlink::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: #62C4CB; transform: scaleX(0); transform-origin: left; transition: transform .3s; }

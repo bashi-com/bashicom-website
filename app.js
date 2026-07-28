@@ -17,7 +17,8 @@
      空文字のままなら、従来どおりページ内リンクとして動きます。 */
   var JOIN_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfv93DnFKDfqQBce8F_tWRE9RMZtyJOglarSwz1KtF5ZK9uHQ/viewform';
 
-  /* ▼ 実績カードから開く外部リンク。URL を差し替えるだけで反映されます。
+  /* ▼ 確認モーダルを挟んで開く外部リンク（実績カード・SNS ボタン共通）。
+     URL を差し替えるだけで反映されます。
      キーは index.html の data-work-link="..." と対応します。
      空文字にすると、そのリンクは非表示になります。 */
   var WORK_LINKS = {
@@ -30,6 +31,21 @@
       url: 'https://bri-dge-ai.github.io/ai-business-contest-lp/',
       label: 'AI ビジネスコンテスト特設サイト',
       note: 'AI ビジネスコンテストの特設 LP'
+    },
+    'sns-x': {
+      url: 'https://x.com/HitComputerClub',
+      label: 'X（旧 Twitter）',
+      note: '@HitComputerClub'
+    },
+    'sns-instagram': {
+      url: 'https://www.instagram.com/bashicom_hit_u/',
+      label: 'Instagram',
+      note: '@bashicom_hit_u'
+    },
+    'sns-github': {
+      url: 'https://github.com/bashi-com',
+      label: 'GitHub',
+      note: 'bashi-com organization'
     }
   };
 
