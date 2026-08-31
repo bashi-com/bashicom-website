@@ -27,6 +27,11 @@
       label: '一橋大学 受験生サイト',
       note: 'バシコマ開発者インタビュー記事'
     },
+    hitpick: {
+      url: 'https://hitpick-demo.ls-personal.workers.dev',
+      label: '学生向け Web サービス（デモ版）',
+      note: '履修登録支援アプリのデモ版'
+    },
     contest: {
       url: 'https://bri-dge-ai.github.io/ai-business-contest-lp/',
       label: 'AI ビジネスコンテスト特設サイト',
